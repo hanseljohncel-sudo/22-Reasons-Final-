@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22 Reasons Why I Love my Bebi ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Arial',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+.container{
+text-align:center;
+padding:50px 20px;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.subtitle{
+font-size:1.2rem;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4f81;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#cards{
+display:none;
+max-width:900px;
+margin:40px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+height:180px;
+perspective:1000px;
+cursor:pointer;
+}
+
+.inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform .8s;
+transform-style:preserve-3d;
+}
+
+.card.flipped .inner{
+transform:rotateY(180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
+}
+
+.front{
+background:white;
+color:#ff4f81;
+font-size:1.2rem;
+font-weight:bold;
+}
+
+.back{
+background:#fff0f5;
+color:#444;
+transform:rotateY(180deg);
+}
+
+#finalMessage{
+display:none;
+margin:50px auto;
+max-width:700px;
+background:white;
+color:#ff4f81;
+padding:30px;
+border-radius:20px;
+font-size:1.4rem;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100px);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ 22 REASONS WHY I LOVE MY BEBI ❤️</h1>
+
+<p class="subtitle">
+Every reason is hidden inside a little piece of my heart.
+</p>
+
+<button onclick="startLove()">💌 Open My Heart</button>
+
+<div id="cards"></div>
+
+<div id="finalMessage">
+❤️ Congratulations! ❤️<br><br>
+You've opened every reason why I love you,
+but the truth is that I could never fit all my reasons into just 22 cards.
+I love you more every single day, my always. 🌹
+</div>
+
+</div>
+
+<script>
+
+const reasons = [
+"Your smile brightens my day.",
+"You make me laugh.",
+"You understand me.",
+"You support my dreams.",
+"You are incredibly kind.",
+"You make me feel safe.",
+"Your hugs feel like home.",
+"You always care for others.",
+"You believe in me.",
+"You are beautiful inside and out.",
+"You make ordinary moments magical.",
+"You inspire me.",
+"You make me want to be better and better.",
+"You are my best friend.",
+"You listen to me.",
+"You accept me for who I am.",
+"You make me feel special.",
+"You bring peace to my life.",
+"I love our memories together.",
+"You make my future exciting.",
+"You are my favorite person.",
+"Simply because you are you."
+];
+
+let opened = 0;
+
+function startLove(){
+const cards = document.getElementById("cards");
+cards.style.display = "grid";
+
+cards.innerHTML = "";
+
+reasons.forEach((reason,index)=>{
+const card = document.createElement("div");
+card.className = "card";
+
+card.innerHTML = `
+<div class="inner">
+<div class="front">
+❤️ Reason ${index+1}
+</div>
+<div class="back">
+${reason}
+</div>
+</div>
+`;
+
+card.addEventListener("click",()=>{
+if(!card.classList.contains("flipped")){
+card.classList.add("flipped");
+opened++;
+
+if(opened===22){
+document.getElementById("finalMessage").style.display="block";
+}
+}
+});
+
+cards.appendChild(card);
+});
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
